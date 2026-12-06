@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">AQUAFLUX WEC — Запатентованная технология волновой энергетики | КПД 89%</title>
+  <meta name="description" content="Инновационный волновой генератор нового поколения со средним КПД 89%. Цифровой прототип, международная патентная защита PCT и лицензирование технологий.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040812',
+            navy: '#081124',
+            slateocean: '#0D1B36',
+            cyanflux: '#00D2FF',
+            emeraldflux: '#10B981',
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body class="bg-abyss text-slate-100 font-sans antialiased selection:bg-cyanflux/30 selection:text-white overflow-x-hidden">
+  <!-- Ambient Background Grid -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-ocean-grid opacity-40"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/80 backdrop-blur-md border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyanflux/20 to-blue-600/20 border border-cyanflux/40 flex items-center justify-center text-cyanflux group-hover:border-cyanflux transition-colors">
+          <i data-lucide="waves" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white block leading-none">AQUAFLUX</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-cyanflux/80 block mt-0.5">Wave Kinetic</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#technology" data-i18n="nav.tech" class="hover:text-cyanflux transition-colors whitespace-nowrap">Технология</a>
+        <a href="#prototype" data-i18n="nav.proto" class="hover:text-cyanflux transition-colors whitespace-nowrap">3D-Прототип</a>
+        <a href="#economics" data-i18n="nav.econ" class="hover:text-cyanflux transition-colors whitespace-nowrap">Экономика</a>
+        <a href="#patents" data-i18n="nav.patents" class="hover:text-cyanflux transition-colors whitespace-nowrap">Патенты PCT</a>
+        <a href="#markets" data-i18n="nav.markets" class="hover:text-cyanflux transition-colors whitespace-nowrap">Рынки</a>
+        <a href="#holder" data-i18n="nav.holder" class="hover:text-cyanflux transition-colors whitespace-nowrap">Правообладатель</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-navy border border-slate-700/80 rounded-lg p-0.5" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="ru" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-cyanflux text-abyss">RU</button>
+          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-300 hover:text-white">EN</button>
+        </div>
+
+        <a href="#contact" data-i18n="nav.cta" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanflux text-abyss font-semibold text-xs sm:text-sm hover:bg-sky-300 transition-colors whitespace-nowrap">
+          <span>Запросить меморандум</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-700/80 text-slate-200 hover:border-cyanflux/60" aria-label="Меню">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-abyss/95 backdrop-blur-lg px-4 py-4 space-y-2">
+      <a href="#technology" data-i18n="nav.tech" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">Технология</a>
+      <a href="#prototype" data-i18n="nav.proto" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">3D-Прототип</a>
+      <a href="#economics" data-i18n="nav.econ" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">Экономика</a>
+      <a href="#patents" data-i18n="nav.patents" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">Патенты PCT</a>
+      <a href="#markets" data-i18n="nav.markets" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">Рынки</a>
+      <a href="#holder" data-i18n="nav.holder" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy">Правообладатель</a>
+      <a href="#contact" data-i18n="nav.cta" class="mobile-nav-link block py-3 px-4 rounded-lg text-sm font-semibold bg-cyanflux text-abyss text-center mt-2">Запросить меморандум</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-16 sm:pt-20">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center py-16 sm:py-24 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="hero-glow"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy/90 border border-cyanflux/30 text-cyanflux text-xs font-semibold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-cyanflux animate-pulse"></span>
+              <span data-i18n="hero.badge">Международный патент PCT • Зелёная генерация 24/7</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.1] tracking-tight text-white">
+              <span data-i18n="hero.title1">Энергия океана со средним КПД</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanflux to-emeraldflux"> 89%</span>
+            </h1>
+
+            <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Запатентованный волновой генератор прямого кинетического преобразования. Стабильная выработка электроэнергии при любой высоте волны — в 3,5 раза эффективнее ветряных и солнечных станций при окупаемости от 12 месяцев.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#prototype" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-cyanflux text-abyss font-bold text-sm hover:bg-sky-300 transition-all shadow-[0_0_30px_rgba(0,210,255,0.25)]">
+                <i data-lucide="box" class="w-4 h-4"></i>
+                <span data-i18n="hero.btnProto">Запустить 3D-прототип</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy border border-slate-700 hover:border-cyanflux/60 text-white font-semibold text-sm transition-all">
+                <i data-lucide="file-text" class="w-4 h-4 text-cyanflux"></i>
+                <span data-i18n="hero.btnInvest">Инвестиционный запрос</span>
+              </a>
+            </div>
+
+            <!-- Key Telemetry Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-xl">
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">89<span class="text-cyanflux">%</span></div>
+                <div data-i18n="hero.stat1" class="text-xs text-slate-400 mt-1">Средний КПД системы</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">~12 <span class="text-sm font-sans font-semibold text-cyanflux" data-i18n="hero.months">мес</span></div>
+                <div data-i18n="hero.stat2" class="text-xs text-slate-400 mt-1">Расчётная окупаемость</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white">24/7</div>
+                <div data-i18n="hero.stat3" class="text-xs text-slate-400 mt-1">Независимо от солнца</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Efficiency Comparison Card -->
+          <div class="lg:col-span-5">
+            <div class="tech-card p-6 sm:p-8 rounded-2xl bg-navy/90 border border-slate-800 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span data-i18n="hero.compLabel" class="text-xs uppercase tracking-widest text-cyanflux font-semibold">Сравнение генерации</span>
+                  <h2 data-i18n="hero.compTitle" class="font-display text-lg font-semibold text-white mt-1">Коэффициент полезного действия</h2>
+                </div>
+                <i data-lucide="activity" class="w-5 h-5 text-cyanflux"></i>
+              </div>
+
+              <div class="space-y-5">
+                <!-- AquaFlux -->
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <span class="font-semibold text-sm text-white flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-cyanflux"></span>
+                      <span data-i18n="hero.compAqua">Волновой генератор AQUAFLUX</span>
+                    </span>
+                    <span class="font-display font-bold text-lg text-cyanflux">89%</span>
+                  </div>
+                  <div class="h-3 rounded-full bg-abyss overflow-hidden border border-slate-800">
+                    <div class="h-full rounded-full bg-gradient-to-r from-cyanflux to-emeraldflux w-[89%]"></div>
+                  </div>
+                  <p data-i18n="hero.compAquaDesc" class="text-xs text-slate-400 mt-1.5">Прямое кинетическое преобразование + низкие механические потери</p>
+                </div>
+
+                <!-- Wind -->
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <span class="font-medium text-sm text-slate-300" data-i18n="hero.compWind">Ветрогенератор (офшор/суша)</span>
+                    <span class="font-display font-semibold text-sm text-slate-400">25–30%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-abyss overflow-hidden border border-slate-800">
+                    <div class="h-full rounded-full bg-slate-600 w-[28%]"></div>
+                  </div>
+                  <p data-i18n="hero.compWindDesc" class="text-xs text-slate-500 mt-1">Зависимость от скорости ветра, предел Беца, сложный сервис</p>
+                </div>
+
+                <!-- Solar -->
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <span class="font-medium text-sm text-slate-300" data-i18n="hero.compSolar">Солнечные панели (PV)</span>
+                    <span class="font-display font-semibold text-sm text-slate-400">18–22%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-abyss overflow-hidden border border-slate-800">
+                    <div class="h-full rounded-full bg-slate-700 w-[21%]"></div>
+                  </div>
+                  <p data-i18n="hero.compSolarDesc" class="text-xs text-slate-500 mt-1">Нулевая выработка ночью и в облачность, огромные площади</p>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                <span data-i18n="hero.compNote">Плотность энергии воды в 832 раза выше воздуха</span>
+                <span class="text-emeraldflux font-semibold">×3.5 ROI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY & PRINCIPLE OF OPERATION -->
+    <section id="technology" class="py-20 sm:py-28 border-t border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <span data-i18n="tech.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Запатентованная архитектура</span>
+          <h2 data-i18n="tech.title" class="font-display text-2xl sm:text-4xl font-bold text-white mt-3">Принцип работы волнового генератора</h2>
+          <p data-i18n="tech.subtitle" class="text-slate-300 mt-4 leading-relaxed">
+            В отличие от классических турбин с редукторами, теряющих до 60% энергии на трение, система AQUAFLUX использует двухконтурный линейно-магнитный преобразователь с автоматической подстройкой фазы под частоту волны.
+          </p>
+        </div>
+
+        <!-- 3-Step Working Principle -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+          <div class="tech-card p-6 sm:p-7 rounded-2xl bg-navy/70 border border-slate-800">
+            <div class="w-11 h-11 rounded-xl bg-cyanflux/10 border border-cyanflux/30 flex items-center justify-center text-cyanflux mb-5">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-mono text-cyanflux/80 mb-2">01 / HYDRODYNAMIC CAPTURE</div>
+            <h3 data-i18n="tech.step1Title" class="font-display text-lg font-semibold text-white mb-2">Захват кинетики волны</h3>
+            <p data-i18n="tech.step1Desc" class="text-sm text-slate-400 leading-relaxed">
+              Гидродинамический понтон улавливает как вертикальный подъём, так и орбитальное смещение водной массы при волнении от 0.3 м.
+            </p>
+          </div>
+
+          <div class="tech-card p-6 sm:p-7 rounded-2xl bg-navy/70 border border-slate-800">
+            <div class="w-11 h-11 rounded-xl bg-cyanflux/10 border border-cyanflux/30 flex items-center justify-center text-cyanflux mb-5">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-mono text-cyanflux/80 mb-2">02 / DIRECT MAGNETIC DRIVE</div>
+            <h3 data-i18n="tech.step2Title" class="font-display text-lg font-semibold text-white mb-2">Прямой линейный привод</h3>
+            <p data-i18n="tech.step2Desc" class="text-sm text-slate-400 leading-relaxed">
+              Без редукторов и гидравлики: неодимовый шток перемещается внутри сверхпроводящего статора, обеспечивая КПД преобразования до 89%.
+            </p>
+          </div>
+
+          <div class="tech-card p-6 sm:p-7 rounded-2xl bg-navy/70 border border-slate-800">
+            <div class="w-11 h-11 rounded-xl bg-cyanflux/10 border border-cyanflux/30 flex items-center justify-center text-cyanflux mb-5">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-mono text-cyanflux/80 mb-2">03 / STORM ADAPTATION</div>
+            <h3 data-i18n="tech.step3Title" class="font-display text-lg font-semibold text-white mb-2">Штормовая стабилизация</h3>
+            <p data-i18n="tech.step3Desc" class="text-sm text-slate-400 leading-relaxed">
+              При шторме до 8 м система автоматически изменяет балласт и демпфирование, продолжая выработку без аварийного останова.
+            </p>
+          </div>
+        </div>
+
+        <!-- Comparison Table: AQUAFLUX vs Wind vs Solar -->
+        <div class="rounded-2xl bg-navy/80 border border-slate-800 overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+            <h3 data-i18n="tech.tableTitle" class="font-display text-base sm:text-lg font-semibold text-white">Технологическое превосходство</h3>
+            <span class="text-xs text-slate-400 hidden sm:inline" data-i18n="tech.tableSub">Сравнение промышленных показателей</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-slate-800/80 text-xs uppercase tracking-wider text-slate-400 bg-abyss/50">
+                  <th class="py-3.5 px-6" data-i18n="tech.colParam">Параметр</th>
+                  <th class="py-3.5 px-6 text-cyanflux font-bold">AQUAFLUX WEC</th>
+                  <th class="py-3.5 px-6" data-i18n="tech.colWind">Ветрогенератор</th>
+                  <th class="py-3.5 px-6" data-i18n="tech.colSolar">Солнечные панели</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 text-sm">
+                <tr>
+                  <td class="py-4 px-6 text-slate-300 font-medium" data-i18n="tech.row1">Средний КПД</td>
+                  <td class="py-4 px-6 font-display font-bold text-cyanflux">89%</td>
+                  <td class="py-4 px-6 text-slate-400">25–30%</td>
+                  <td class="py-4 px-6 text-slate-400">18–22%</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 text-slate-300 font-medium" data-i18n="tech.row2">Коэффициент использования (КИУМ)</td>
+                  <td class="py-4 px-6 font-semibold text-emeraldflux" data-i18n="tech.row2Val">до 92% (24/7)</td>
+                  <td class="py-4 px-6 text-slate-400">30–42%</td>
+                  <td class="py-4 px-6 text-slate-400">14–21%</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 text-slate-300 font-medium" data-i18n="tech.row3">Занимаемая площадь на 10 МВт</td>
+                  <td class="py-4 px-6 text-white font-medium" data-i18n="tech.row3Val">0.08 км² (акватория)</td>
+                  <td class="py-4 px-6 text-slate-400" data-i18n="tech.row3Wind">1.8 км² (отчуждение земли)</td>
+                  <td class="py-4 px-6 text-slate-400" data-i18n="tech.row3Solar">0.25 км²</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 text-slate-300 font-medium" data-i18n="tech.row4">Экологический след и шум</td>
+                  <td class="py-4 px-6 text-emeraldflux font-medium" data-i18n="tech.row4Val">Нулевой, бесшумный</td>
+                  <td class="py-4 px-6 text-slate-400" data-i18n="tech.row4Wind">Инфразвук, угроза птицам</td>
+                  <td class="py-4 px-6 text-slate-400" data-i18n="tech.row4Solar">Токсичная утилизация</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D DIGITAL PROTOTYPE -->
+    <section id="prototype" class="py-20 sm:py-28 border-t border-slate-800/60 bg-gradient-to-b from-abyss via-navy/40 to-abyss">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span data-i18n="proto.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Цифровой двойник • WebGL 3D</span>
+            <h2 data-i18n="proto.title" class="font-display text-2xl sm:text-4xl font-bold text-white mt-3">Интерактивный прототип в реальных условиях</h2>
+            <p data-i18n="proto.subtitle" class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+              Переключайте волновые режимы, чтобы наблюдать кинетику установки, частоту магнитной индукции и мгновенную отдачу мощности в реальном времени. Вращайте сцену мышью или касанием.
+            </p>
+          </div>
+
+          <!-- Sea State Selector -->
+          <div class="grid grid-cols-3 gap-2 bg-navy p-1.5 rounded-xl border border-slate-800 shrink-0">
+            <button type="button" data-wave-mode="calm" class="wave-mode-btn px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+              <span data-i18n="proto.modeCalm" class="block">Штиль</span>
+              <span class="text-[11px] font-mono opacity-75">≤ 1.0 <span data-i18n="unit.m">м</span></span>
+            </button>
+            <button type="button" data-wave-mode="moderate" class="wave-mode-btn active px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-cyanflux text-abyss">
+              <span data-i18n="proto.modeMod" class="block">Средняя</span>
+              <span class="text-[11px] font-mono opacity-80">2.0–3.0 <span data-i18n="unit.m">м</span></span>
+            </button>
+            <button type="button" data-wave-mode="storm" class="wave-mode-btn px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+              <span data-i18n="proto.modeStorm" class="block">Шторм</span>
+              <span class="text-[11px] font-mono opacity-75">4.0–8.0 <span data-i18n="unit.m">м</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Viewport + Live Engineering HUD -->
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-800 bg-[#030711] min-h-[380px] sm:min-h-[480px]">
+            <canvas id="wecCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+            <!-- Top-left Live Status Overlay -->
+            <div class="absolute top-4 left-4 pointer-events-none flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-abyss/80 backdrop-blur-md border border-slate-700/70">
+              <span class="w-2 h-2 rounded-full bg-emeraldflux animate-pulse"></span>
+              <span class="text-xs font-mono text-slate-200">DIGITAL TWIN // <span id="hudModeCode">MODERATE_SWELL_2.5M</span></span>
+            </div>
+
+            <!-- Bottom-left Interaction Hint -->
+            <div class="absolute bottom-4 left-4 pointer-events-none hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-abyss/75 backdrop-blur-md border border-slate-800 text-[11px] text-slate-400">
+              <i data-lucide="move-3d" class="w-3.5 h-3.5 text-cyanflux"></i>
+              <span data-i18n="proto.dragHint">Потяните для вращения 3D-модели</span>
+            </div>
+
+            <!-- Top-right Reset Camera -->
+            <button type="button" id="resetCamBtn" class="absolute top-4 right-4 p-2 rounded-lg bg-abyss/80 backdrop-blur-md border border-slate-700/70 text-slate-300 hover:text-cyanflux hover:border-cyanflux/50 transition-colors" title="Reset View">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Live Power Bar inside Viewport Bottom Right -->
+            <div class="absolute bottom-4 right-4 pointer-events-none px-4 py-2.5 rounded-xl bg-abyss/85 backdrop-blur-md border border-cyanflux/30 text-right">
+              <div data-i18n="proto.livePower" class="text-[10px] uppercase tracking-wider text-slate-400">Мгновенная мощность</div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-cyanflux font-mono">
+                <span id="hudLiveKw">685</span> <span data-i18n="unit.kw" class="text-xs font-sans text-slate-300">кВт</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engineering Telemetry Panel -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-4 p-6 rounded-2xl bg-navy/90 border border-slate-800">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                <div>
+                  <span data-i18n="proto.telemetry" class="text-xs uppercase tracking-widest text-cyanflux font-semibold">Инженерная телеметрия</span>
+                  <h3 id="simModeTitle" class="font-display text-lg font-bold text-white mt-1">Средняя волна (2–3 м)</h3>
+                </div>
+                <i data-lucide="gauge" class="w-5 h-5 text-cyanflux"></i>
+              </div>
+
+              <div class="space-y-4">
+                <div class="p-3.5 rounded-xl bg-abyss/70 border border-slate-800/90 flex items-center justify-between">
+                  <span data-i18n="proto.mOutput" class="text-xs text-slate-400">Номинальная отдача</span>
+                  <span id="simOutputVal" class="font-display font-bold text-base text-white">685 кВт</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-abyss/70 border border-slate-800/90 flex items-center justify-between">
+                  <span data-i18n="proto.mEff" class="text-xs text-slate-400">КПД преобразования</span>
+                  <span id="simEffVal" class="font-display font-bold text-base text-emeraldflux">89.4%</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-abyss/70 border border-slate-800/90 flex items-center justify-between">
+                  <span data-i18n="proto.mAnnual" class="text-xs text-slate-400">Годовая выработка (1 модуль)</span>
+                  <span id="simAnnualVal" class="font-display font-bold text-base text-cyanflux">5.98 ГВт·ч</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-abyss/70 border border-slate-800/90 flex items-center justify-between">
+                  <span data-i18n="proto.mStroke" class="text-xs text-slate-400">Скорость штока / Период</span>
+                  <span id="simStrokeVal" class="font-mono font-semibold text-sm text-slate-200">1.45 м/с • 6.2 с</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800">
+              <p id="simModeDesc" class="text-xs text-slate-400 leading-relaxed mb-4">
+                Оптимальный крейсерский режим для большинства прибрежных акваторий. Линейный генератор работает в резонансе с периодом волны.
+              </p>
+              <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slateocean hover:bg-cyanflux/15 border border-cyanflux/40 text-cyanflux font-semibold text-xs sm:text-sm transition-all">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span data-i18n="proto.btnReport">Запросить полный CFD-отчёт</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECONOMICS & 1-YEAR ROI -->
+    <section id="economics" class="py-20 sm:py-28 border-t border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span data-i18n="econ.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Экономическая привлекательность</span>
+            <h2 data-i18n="econ.title" class="font-display text-2xl sm:text-4xl font-bold text-white">Окупаемость инвестиций за 12 месяцев</h2>
+            <p data-i18n="econ.subtitle" class="text-slate-300 leading-relaxed">
+              Высокий КПД (89%) и модульная конструкция без дорогостоящих офшорных фундаментов снижают себестоимость 1 кВт·ч (LCOE) до $0.028 — ниже традиционной угольной, газовой и ветровой генерации.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-5 rounded-2xl bg-navy/80 border border-slate-800">
+                <div data-i18n="econ.lcoeLabel" class="text-xs text-slate-400">Себестоимость (LCOE)</div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-cyanflux mt-1">$0.028</div>
+                <div data-i18n="econ.lcoeSub" class="text-xs text-emeraldflux mt-1">за 1 кВт·ч (vs $0.055 ветер)</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-navy/80 border border-slate-800">
+                <div data-i18n="econ.capexLabel" class="text-xs text-slate-400">Срок жизни модуля</div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">25+ <span class="text-sm font-sans text-slate-400" data-i18n="econ.years">лет</span></div>
+                <div data-i18n="econ.capexSub" class="text-xs text-slate-400 mt-1">Морской титан-композит</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive ROI Simulator -->
+          <div class="lg:col-span-6">
+            <div class="tech-card p-6 sm:p-8 rounded-2xl bg-navy/90 border border-slate-800 space-y-6">
+              <div class="flex items-center justify-between">
+                <h3 data-i18n="econ.calcTitle" class="font-display text-lg font-semibold text-white">Калькулятор доходности кластера</h3>
+                <span class="px-2.5 py-1 rounded-md bg-emeraldflux/10 border border-emeraldflux/30 text-emeraldflux text-xs font-mono font-semibold">ROI ~100% / <span data-i18n="unit.yr">год</span></span>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <label for="unitSlider" data-i18n="econ.unitsLabel" class="text-slate-300 font-medium">Количество модулей AQUAFLUX</label>
+                  <span class="font-display font-bold text-cyanflux"><span id="unitCount">5</span> <span data-i18n="econ.unitsShort">шт.</span> (<span id="clusterMw">3.4</span> <span data-i18n="unit.mw">МВт</span>)</span>
+                </div>
+                <input id="unitSlider" type="range" min="1" max="20" value="5" class="w-full h-2 bg-abyss rounded-lg appearance-none cursor-pointer accent-cyanflux">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+                  <span>1 (0.68 MW)</span>
+                  <span>10 (6.85 MW)</span>
+                  <span>20 (13.7 MW)</span>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-4 rounded-xl bg-abyss/80 border border-slate-800">
+                  <div data-i18n="econ.resCapex" class="text-[11px] text-slate-400 uppercase tracking-wider">Инвестиции (CAPEX)</div>
+                  <div id="resCapex" class="font-display text-lg font-bold text-white mt-1">$2.25M</div>
+                </div>
+                <div class="p-4 rounded-xl bg-abyss/80 border border-slate-800">
+                  <div data-i18n="econ.resRev" class="text-[11px] text-slate-400 uppercase tracking-wider">Выручка / год</div>
+                  <div id="resRev" class="font-display text-lg font-bold text-emeraldflux mt-1">$2.38M</div>
+                </div>
+                <div class="p-4 rounded-xl bg-abyss/80 border border-cyanflux/40">
+                  <div data-i18n="econ.resPayback" class="text-[11px] text-cyanflux uppercase tracking-wider">Окупаемость</div>
+                  <div id="resPayback" class="font-display text-lg font-bold text-cyanflux mt-1">11.3 мес</div>
+                </div>
+              </div>
+
+              <p data-i18n="econ.disclaimer" class="text-[11px] text-slate-500 leading-relaxed">
+                * Предварительная финансовая модель при промышленном тарифе $0.08/кВт·ч. Точные параметры рассчитываются под акваторию и тарифы конкретного региона.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATENT PROTECTION (PCT) -->
+    <section id="patents" class="py-20 sm:py-28 border-t border-slate-800/60 bg-navy/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span data-i18n="pat.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Интеллектуальная собственность</span>
+          <h2 data-i18n="pat.title" class="font-display text-2xl sm:text-4xl font-bold text-white mt-3">Международная патентная защита PCT</h2>
+          <p data-i18n="pat.subtitle" class="text-slate-300 mt-4 leading-relaxed">
+            Ключевые узлы генератора, геометрия гидродинамического захвата и алгоритм фазового резонанса защищены международной патентной заявкой по системе PCT, обеспечивающей приоритет в 157 странах мира.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="tech-card p-6 rounded-2xl bg-navy/80 border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-cyanflux/10 text-cyanflux font-mono text-xs font-semibold">PCT / WIPO</span>
+              <i data-lucide="file-check-2" class="w-5 h-5 text-cyanflux"></i>
+            </div>
+            <h3 data-i18n="pat.c1Title" class="font-display text-base font-bold text-white mb-2">Международный приоритет</h3>
+            <p data-i18n="pat.c1Desc" class="text-sm text-slate-400 leading-relaxed">
+              Подана и прошла формальную экспертизу международная заявка PCT, блокирующая копирование линейно-магнитной кинематики.
+            </p>
+          </div>
+
+          <div class="tech-card p-6 rounded-2xl bg-navy/80 border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-emeraldflux/10 text-emeraldflux font-mono text-xs font-semibold">CLEAN IP</span>
+              <i data-lucide="scale" class="w-5 h-5 text-emeraldflux"></i>
+            </div>
+            <h3 data-i18n="pat.c2Title" class="font-display text-base font-bold text-white mb-2">Юридическая чистота</h3>
+            <p data-i18n="pat.c2Desc" class="text-sm text-slate-400 leading-relaxed">
+              100% прав принадлежит правообладателю без обременений, сторонних грантовых обязательств или перекрёстных лицензий.
+            </p>
+          </div>
+
+          <div class="tech-card p-6 rounded-2xl bg-navy/80 border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-400 font-mono text-xs font-semibold">TECH TRANSFER</span>
+              <i data-lucide="layers" class="w-5 h-5 text-sky-400"></i>
+            </div>
+            <h3 data-i18n="pat.c3Title" class="font-display text-base font-bold text-white mb-2">Готовая КД и расчёты</h3>
+            <p data-i18n="pat.c3Desc" class="text-sm text-slate-400 leading-relaxed">
+              Полный пакет конструкторской документации (CAD/STEP), математические модели CFD и протоколы стендовых испытаний.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNATIONAL MARKETS -->
+    <section id="markets" class="py-20 sm:py-28 border-t border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span data-i18n="mkt.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Глобальное развёртывание</span>
+            <h2 data-i18n="mkt.title" class="font-display text-2xl sm:text-4xl font-bold text-white mt-3">Международные рынки и территории</h2>
+            <p data-i18n="mkt.subtitle" class="text-slate-300 mt-3 leading-relaxed">
+              Открыты эксклюзивные региональные окна для промышленного внедрения, локализации производства и передачи технологических прав.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-emeraldflux bg-emeraldflux/10 border border-emeraldflux/30 px-3.5 py-2 rounded-lg shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emeraldflux animate-pulse"></span>
+            <span data-i18n="mkt.status">Открыто к стратегическому партнёрству</span>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button type="button" data-market="europe" class="market-card active text-left p-6 rounded-2xl bg-navy border border-cyanflux/60 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-cyanflux">REGION 01</span>
+              <i data-lucide="globe-2" class="w-5 h-5 text-cyanflux"></i>
+            </div>
+            <h3 data-i18n="mkt.r1Title" class="font-display text-base font-bold text-white">Северная и Западная Европа</h3>
+            <p data-i18n="mkt.r1Countries" class="text-xs text-slate-400 mt-1.5">Норвегия, Великобритания, Португалия, Ирландия</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400" data-i18n="mkt.waveDensity">Потенциал волны</span>
+              <span class="font-mono font-bold text-emeraldflux">45–70 <span data-i18n="unit.kwm">кВт/м</span></span>
+            </div>
+          </button>
+
+          <button type="button" data-market="apac" class="market-card text-left p-6 rounded-2xl bg-navy/60 border border-slate-800 hover:border-slate-600 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-slate-400">REGION 02</span>
+              <i data-lucide="globe-2" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 data-i18n="mkt.r2Title" class="font-display text-base font-bold text-white">Азиатско-Тихоокеанский регион</h3>
+            <p data-i18n="mkt.r2Countries" class="text-xs text-slate-400 mt-1.5">Япония, Южная Корея, Австралия, Новая Зеландия</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400" data-i18n="mkt.waveDensity">Потенциал волны</span>
+              <span class="font-mono font-bold text-cyanflux">35–60 <span data-i18n="unit.kwm">кВт/м</span></span>
+            </div>
+          </button>
+
+          <button type="button" data-market="americas" class="market-card text-left p-6 rounded-2xl bg-navy/60 border border-slate-800 hover:border-slate-600 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-slate-400">REGION 03</span>
+              <i data-lucide="globe-2" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 data-i18n="mkt.r3Title" class="font-display text-base font-bold text-white">Северная и Южная Америка</h3>
+            <p data-i18n="mkt.r3Countries" class="text-xs text-slate-400 mt-1.5">США (Тихий океан), Канада, Чили, Бразилия</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400" data-i18n="mkt.waveDensity">Потенциал волны</span>
+              <span class="font-mono font-bold text-cyanflux">40–65 <span data-i18n="unit.kwm">кВт/м</span></span>
+            </div>
+          </button>
+
+          <button type="button" data-market="mena" class="market-card text-left p-6 rounded-2xl bg-navy/60 border border-slate-800 hover:border-slate-600 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-slate-400">REGION 04</span>
+              <i data-lucide="globe-2" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 data-i18n="mkt.r4Title" class="font-display text-base font-bold text-white">MENA и островные кластеры</h3>
+            <p data-i18n="mkt.r4Countries" class="text-xs text-slate-400 mt-1.5">ОАЭ, Саудовская Аравия, Оман, Марокко</p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400" data-i18n="mkt.waveDensity">Потенциал волны</span>
+              <span class="font-mono font-bold text-cyanflux">18–32 <span data-i18n="unit.kwm">кВт/м</span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Selected Market Detail Strip -->
+        <div id="marketDetailBox" class="mt-6 p-6 rounded-2xl bg-navy/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono text-cyanflux uppercase" id="mktDetailRegion">REGION 01 // EUROPE</div>
+            <p class="text-sm text-slate-300 mt-1" id="mktDetailText">
+              Высокая плотность прибрежных сетей и государственные программы декарбонизации. Доступна передача эксклюзивной территориальной лицензии.
+            </p>
+          </div>
+          <a href="#contact" data-i18n="mkt.btnInquiry" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyanflux/15 border border-cyanflux/40 text-cyanflux text-xs sm:text-sm font-semibold hover:bg-cyanflux hover:text-abyss transition-all shrink-0">
+            Запросить условия по региону
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IP HOLDER / CREATOR -->
+    <section id="holder" class="py-20 sm:py-24 border-t border-slate-800/60 bg-navy/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-navy to-abyss border border-slate-800 p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span data-i18n="holder.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Автор технологии и правообладатель</span>
+            <h2 data-i18n="holder.title" class="font-display text-2xl sm:text-3xl font-bold text-white">Инженерная группа AQUAFLUX Lab</h2>
+            <p data-i18n="holder.desc" class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Технология разработана командой инженеров-гидродинамиков и специалистов по силовой электронике. Правообладатель владеет полным пакетом исключительных прав на изобретение, математический аппарат и промышленные образцы, обеспечивая прямое сопровождение трансфера технологии.
+            </p>
+            <div class="flex flex-wrap gap-6 pt-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-cyanflux"></i>
+                <span data-i18n="holder.b1">100% владение ИС</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield" class="w-4 h-4 text-cyanflux"></i>
+                <span data-i18n="holder.b2">Готовность к Due Diligence</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="briefcase" class="w-4 h-4 text-cyanflux"></i>
+                <span data-i18n="holder.b3">Прямой диалог без посредников</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3 p-6 rounded-2xl bg-abyss/80 border border-slate-800">
+            <div class="text-xs font-mono text-slate-400 uppercase" data-i18n="holder.cardLabel">Статус активов</div>
+            <div class="font-display text-lg font-bold text-white" data-i18n="holder.cardStatus">Готово к масштабированию</div>
+            <p class="text-xs text-slate-400" data-i18n="holder.cardSub">Предоставление NDA-доступа к патентным документам и 3D-сборкам по запросу.</p>
+            <a href="#contact" class="mt-2 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-cyanflux text-abyss font-bold text-xs sm:text-sm hover:bg-sky-300 transition-colors">
+              <span data-i18n="holder.cardBtn">Связаться с правообладателем</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / INVESTOR INQUIRY -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-slate-800/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span data-i18n="cnt.eyebrow" class="text-xs uppercase tracking-[0.2em] text-cyanflux font-semibold">Прямой контакт</span>
+          <h2 data-i18n="cnt.title" class="font-display text-2xl sm:text-4xl font-bold text-white mt-3">Запрос инвестиционного меморандума</h2>
+          <p data-i18n="cnt.subtitle" class="text-slate-300 mt-3 text-sm sm:text-base max-w-xl mx-auto">
+            Оставьте контакты для получения закрытой технической документации, патентного досье PCT и обсуждения условий лицензирования или передачи прав.
+          </p>
+        </div>
+
+        <form id="investorForm" class="tech-card p-6 sm:p-10 rounded-3xl bg-navy/90 border border-slate-800 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="invName" data-i18n="cnt.fName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Имя и фамилия</label>
+              <input id="invName" type="text" required data-i18n-placeholder="cnt.pName" placeholder="Александр Волков" class="w-full px-4 py-3 rounded-xl bg-abyss border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-cyanflux transition-colors">
+            </div>
+            <div>
+              <label for="invOrg" data-i18n="cnt.fOrg" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Компания / Фонд</label>
+              <input id="invOrg" type="text" required placeholder="Nordic CleanTech Capital" class="w-full px-4 py-3 rounded-xl bg-abyss border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-cyanflux transition-colors">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="invEmail" data-i18n="cnt.fEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Корпоративный Email</label>
+              <input id="invEmail" type="email" required placeholder="partner@fund.com" class="w-full px-4 py-3 rounded-xl bg-abyss border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-cyanflux transition-colors">
+            </div>
+            <div>
+              <label for="invInterest" data-i18n="cnt.fInterest" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Формат интереса</label>
+              <select id="invInterest" class="w-full px-4 py-3 rounded-xl bg-abyss border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-cyanflux transition-colors">
+                <option value="ip" data-i18n="cnt.optIp">Приобретение прав / Патента</option>
+                <option value="license" data-i18n="cnt.optLic">Территориальная лицензия</option>
+                <option value="invest" data-i18n="cnt.optInv">Венчурное / Проектное финансирование</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="invMsg" data-i18n="cnt.fMsg" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Комментарий или целевой регион</label>
+            <textarea id="invMsg" rows="3" data-i18n-placeholder="cnt.pMsg" placeholder="Укажите интересующую территорию или формат сотрудничества..." class="w-full px-4 py-3 rounded-xl bg-abyss border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-cyanflux transition-colors resize-none"></textarea>
+          </div>
+
+          <!-- 152-FZ Consent Checkbox (unchecked by default) -->
+          <div class="flex items-start gap-3 pt-1">
+            <input id="consentCheck" type="checkbox" class="mt-1 w-4 h-4 rounded border-slate-600 bg-abyss text-cyanflux focus:ring-cyanflux cursor-pointer shrink-0">
+            <label for="consentCheck" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
+              <span data-i18n="cnt.consent1">Я соглашаюсь с</span>
+              <button type="button" data-open-legal="privacy" class="text-cyanflux hover:underline font-medium" data-i18n="cnt.consentLink">Политикой конфиденциальности (152-ФЗ)</button>
+              <span data-i18n="cnt.consent2">и даю согласие на обработку указанных персональных данных.</span>
+            </label>
+          </div>
+
+          <button id="submitBtn" type="submit" disabled class="w-full py-3.5 px-6 rounded-xl bg-cyanflux text-abyss font-bold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:bg-sky-300 flex items-center justify-center gap-2">
+            <span data-i18n="cnt.submit">Отправить запрос</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+
+          <div id="formSuccess" class="hidden p-4 rounded-xl bg-emeraldflux/10 border border-emeraldflux/40 text-emeraldflux text-sm text-center font-medium" data-i18n="cnt.success">
+            Запрос зарегистрирован. Инвестиционный меморандум и NDA-форма будут направлены на указанный email.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-[#02050B] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800/70">
+        <div>
+          <div class="font-display font-bold text-white text-base">AQUAFLUX WEC</div>
+          <div class="text-xs text-slate-400 mt-1" data-i18n="foot.org">Правообладатель: ООО «АКВАФЛАКС ЭНЕРДЖИ» • ИНН 7700000000 • ОГРН 1247700000000 • г. Москва</div>
+        </div>
+        <div class="flex flex-wrap gap-5 text-xs text-slate-400">
+          <button type="button" data-open-legal="privacy" class="hover:text-cyanflux transition-colors" data-i18n="foot.l1">Политика конфиденциальности</button>
+          <button type="button" data-open-legal="terms" class="hover:text-cyanflux transition-colors" data-i18n="foot.l2">Пользовательское соглашение</button>
+          <button type="button" data-open-legal="cookie" class="hover:text-cyanflux transition-colors" data-i18n="foot.l3">Политика Cookie</button>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-slate-500 uppercase tracking-wider">
+        <span>© 2026 AQUAFLUX WAVE KINETIC. ALL RIGHTS RESERVED.</span>
+        <span data-i18n="foot.rkn">ХОСТИНГ И БАЗЫ ДАННЫХ — РОССИЙСКАЯ ФЕДЕРАЦИЯ (Ч. 5 СТ. 18 152-ФЗ)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookieBanner" class="hidden fixed bottom-4 inset-x-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-4 rounded-2xl bg-navy/95 backdrop-blur-md border border-slate-700 shadow-2xl">
+    <p class="text-xs text-slate-300 leading-relaxed mb-3" data-i18n="cookie.text">
+      Мы используем технические и аналитические файлы cookie для корректной работы 3D-прототипа и мультиязычного интерфейса.
+    </p>
+    <div class="flex items-center justify-between gap-3">
+      <button type="button" data-open-legal="cookie" class="text-xs text-cyanflux hover:underline" data-i18n="cookie.more">Подробнее</button>
+      <button type="button" id="acceptCookieBtn" class="px-4 py-2 rounded-lg bg-cyanflux text-abyss font-bold text-xs hover:bg-sky-300 transition-colors" data-i18n="cookie.btn">Принять и продолжить</button>
+    </div>
+  </div>
+
+  <!-- LEGAL HUB MODAL (z-[9999]) -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[9999] bg-abyss/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-3xl max-h-[85vh] bg-navy border border-slate-700 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-legal-tab="privacy" class="legal-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyanflux text-abyss" data-i18n="legal.t1">152-ФЗ Конфиденциальность</button>
+          <button type="button" data-legal-tab="terms" class="legal-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white" data-i18n="legal.t2">Соглашение (ст. 437 ГК РФ)</button>
+          <button type="button" data-legal-tab="cookie" class="legal-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white" data-i18n="legal.t3">Политика Cookie</button>
+        </div>
+        <button type="button" id="closeLegalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Закрыть">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto text-xs sm:text-sm text-slate-300 leading-relaxed space-y-4">
+        <div id="legal-privacy" class="legal-pane space-y-3">
+          <h3 class="font-display font-bold text-white text-base">Политика обработки персональных данных (152-ФЗ)</h3>
+          <p><strong>1. Оператор:</strong> ООО «АКВАФЛАКС ЭНЕРДЖИ» (ИНН 7700000000, г. Москва) осуществляет обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+          <p><strong>2. Цели и состав данных:</strong> Обрабатываются имя, наименование организации, корпоративный email и содержание запроса исключительно в целях подготовки инвестиционного меморандума, NDA и переговоров по лицензированию технологии.</p>
+          <p><strong>3. Локализация (ч. 5 ст. 18 152-ФЗ):</strong> Запись, систематизация, накопление, хранение и извлечение персональных данных граждан РФ осуществляются с использованием баз данных, находящихся на территории Российской Федерации.</p>
+          <p><strong>4. Сроки хранения:</strong> Данные хранятся до достижения целей обработки или до момента отзыва согласия субъектом персональных данных, но не более 3 лет с даты последнего обращения.</p>
+          <p><strong>5. Отзыв согласия и уничтожение:</strong> Субъект ПД вправе направить запрос на отзыв согласия или уничтожение данных на адрес электронной почты legal@aquaflux-energy.ru. Срок рассмотрения и уничтожения — до 10 рабочих дней.</p>
+        </div>
+
+        <div id="legal-terms" class="legal-pane hidden space-y-3">
+          <h3 class="font-display font-bold text-white text-base">Пользовательское соглашение и отказ от публичной оферты</h3>
+          <p><strong>1. Отсутствие публичной оферты (ст. 437 ГК РФ):</strong> Все материалы, расчёты КПД, финансовая модель окупаемости и параметры 3D-прототипа на настоящем сайте носят исключительно информационно-презентационный характер и ни при каких условиях не являются публичной офертой, определяемой положениями ст. 437 ГК РФ.</p>
+          <p><strong>2. Индивидуальные условия:</strong> Окончательные технические характеристики, стоимость лицензии, условия передачи исключительных прав или проектного финансирования фиксируются исключительно в двустороннем договоре или лицензионном соглашении после проведения Due Diligence.</p>
+          <p><strong>3. Интеллектуальная собственность:</strong> Все элементы дизайна, 3D-визуализации и описания запатентованной технологии защищены законодательством об интеллектуальной собственности и международной заявкой PCT.</p>
+        </div>
+
+        <div id="legal-cookie" class="legal-pane hidden space-y-3">
+          <h3 class="font-display font-bold text-white text-base">Политика использования файлов Cookie</h3>
+          <p><strong>1. Технические cookie:</strong> Необходимы для сохранения выбранного языка интерфейса (RU/EN), режима 3D-симуляции и факта принятия уведомления о cookie.</p>
+          <p><strong>2. Аналитические cookie:</strong> Применяются в обезличенном виде для оценки производительности 3D-рендера и стабильности загрузки страниц.</p>
+          <p><strong>3. Управление cookie:</strong> Пользователь может в любой момент ограничить или отключить сохранение файлов cookie в настройках своего браузера (Chrome, Safari, Firefox, Edge).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="sim.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

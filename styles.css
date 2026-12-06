@@ -1,0 +1,75 @@
+/* AQUAFLUX WEC — Deep Ocean Tech Styles */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bg-ocean-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 520px;
+  background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.14) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
+  filter: blur(48px);
+}
+
+.tech-card {
+  transition: transform 0.45s var(--ease-expo), border-color 0.35s ease, box-shadow 0.45s var(--ease-expo);
+}
+
+.tech-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 18px 40px -18px rgba(0, 210, 255, 0.18);
+}
+
+@supports (corner-shape: squircle) {
+  .tech-card {
+    corner-shape: squircle;
+  }
+}
+
+/* Custom Range Slider */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00D2FF;
+  border: 3px solid #040812;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-expo);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Scrollbar Hide Utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-card {
+    transition: none;
+  }
+  .tech-card:hover {
+    transform: none;
+  }
+}
